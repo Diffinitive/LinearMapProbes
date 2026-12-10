@@ -1,0 +1,12 @@
+[deps]
+BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
+LinearMapProbes = "9c468922-ca1f-4e4c-9ae9-9afee918e2fc"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+SparseMatrixColorings = "0a514795-09f3-496d-8182-132a7b665d35"
+
+[sources]
+LinearMapProbes = {path = ".."}
+
+[compat]
+BenchmarkTools = "1"
+SparseMatrixColorings = "0.4"

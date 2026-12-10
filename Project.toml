@@ -1,0 +1,18 @@
+name = "LinearMapProbes"
+uuid = "9c468922-ca1f-4e4c-9ae9-9afee918e2fc"
+authors = ["Jonatan Werpers <jonatan@werpers.com> and contributors"]
+version = "0.1.0"
+
+[workspace]
+projects = ["test", "benchmark"]
+
+[deps]
+SparseConnectivityTracer = "9f842d2f-2579-4b1d-911e-f412cf18a3f5"
+SparseMatrixColorings = "0a514795-09f3-496d-8182-132a7b665d35"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+
+[compat]
+SparseConnectivityTracer = "1"
+SparseMatrixColorings = "0.4"
+StaticArrays = "1"
+julia = "1.12"
