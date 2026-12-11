@@ -1,3 +1,21 @@
+# Instantiate the workspace from the repository root with its project active.
+#
+# pkg> instantiate --workspace
+#
+# Run the benchmarks from your shell.
+#
+# julia --project=benchmark benchmark/benchmarks.jl
+#
+# By default, the script runs a 1,024 × 1,024 banded operator with lower and
+# upper bandwidths of 0, 1, 4, 16, and 32. It tries
+# batch sizes 1, 2, 4, 8, and 16 for each bandwidth. Pass one integer after the
+# script path to select another operator size.
+#
+# Each case checks the recovered matrix against an explicitly assembled sparse
+# reference. The output shows the number of colors and probe calls, plus median
+# time, memory, and allocation count for both cached coloring and the full
+# trace, color, and probe workflow.
+
 using BenchmarkTools
 using LinearMapProbes
 using SparseArrays: spdiagm

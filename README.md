@@ -4,10 +4,29 @@ Recover a sparse matrix from a callable linear map. LinearMapProbes traces the
 map's sparsity pattern, colors columns that can be probed together, and
 decompresses the probe results into a sparse matrix.
 
+## Installation
+
+LinearMapProbes requires Julia 1.12 or later and is not available in Julia's
+General registry. The recommended installation method is to add the
+Diffinitive registry once, then add LinearMapProbes by name in your project's
+active Julia environment.
+
+```text
+pkg> registry add https://github.com/Diffinitive/diffinitive_registry.git
+pkg> add LinearMapProbes
+```
+
+Alternatively, install directly from the repository URL.
+
+```text
+pkg> add https://github.com/Diffinitive/LinearMapProbes.git
+```
+
 ## Usage
 
-Use Julia 1.12 or later. From the package directory, run `julia --project=.`
-and instantiate the environment with `] instantiate` on first use.
+Suppose you have a function that applies a linear operator and need its sparse
+matrix representation. This example recovers the matrix from `f`, then shows
+how to batch probes and reuse a coloring across calls.
 
 ```julia
 using LinearMapProbes
@@ -29,26 +48,3 @@ discovering sparsity. With `Val(B)` for `B > 1`, it must also accept vectors
 whose entries are `StaticArrays.SVector{B}` and apply the same map to each lane.
 You can reuse a coloring across calls as long as it covers every nonzero
 of the map being probed and the dimensions match.
-
-## Tests
-
-```sh
-jlpkg --project=. test
-```
-
-## Benchmarks
-
-```sh
-jlpkg --project=. 'instantiate --workspace'
-julia --project=benchmark benchmark/benchmarks.jl
-```
-
-The script runs a 1,024 × 1,024 banded
-operator with lower and upper bandwidths of 0, 1, 4, 16, and 32. It tries
-batch sizes 1, 2, 4, 8, and 16 for each bandwidth. Pass one integer after the
-script path to select another operator size.
-
-Each case checks the recovered matrix against an explicitly assembled sparse
-reference. The output shows the number of colors and probe calls, plus median
-time, memory, and allocation count for both cached coloring and the full
-trace, color, and probe workflow.
