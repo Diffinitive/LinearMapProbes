@@ -2,8 +2,7 @@
 
 Recover a sparse matrix from a callable linear map. LinearMapProbes traces the
 map's sparsity pattern, colors columns that can be probed together, and
-decompresses the probe results into a sparse matrix. The implementation comes
-from the colored-probe benchmark in Tokens.jl.
+decompresses the probe results into a sparse matrix.
 
 ## Usage
 
