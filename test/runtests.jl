@@ -1,4 +1,5 @@
 using LinearMapProbes
+using LinearMaps: LinearMap
 using SparseArrays: SparseMatrixCSC, sparse
 using Test
 
@@ -46,6 +47,23 @@ using Test
         @test LinearMapProbes.matrix(f!, y, x, Val(2)) == expected
         @test y == fill(-1.0f0, 2)
         @test_throws ArgumentError LinearMapProbes.matrix(f!, y, x, Val(0))
+    end
+
+    @testset "LinearMaps extension" begin
+        f(x) = [2x[1] - x[2] + 4x[3], 3x[2] + x[4]]
+        function f!(y, x)
+            y[1] = 2x[1] - x[2] + 4x[3]
+            y[2] = 3x[2] + x[4]
+            return nothing
+        end
+        expected = sparse(Float32[2 -1 4 0; 0 3 0 1])
+        for A in (LinearMap{Float32}(f, 2, 4; ismutating=false),
+                  LinearMap{Float32}(f!, 2, 4; ismutating=true))
+            recovered = LinearMapProbes.matrix(A)
+            @test recovered isa SparseMatrixCSC{Float32}
+            @test recovered == expected
+            @test LinearMapProbes.matrix(A, Val(2)) == expected
+        end
     end
 
     @testset "Coloring reuse" begin

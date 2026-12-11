@@ -52,3 +52,9 @@ of the map being probed and the dimensions match.
 For an in-place map `f!(y, x)` that writes every output entry, call
 `LinearMapProbes.matrix(f!, y, x)` with output and input prototypes. For
 batched probes, pass `Val(B)` as the fourth argument.
+
+With LinearMaps loaded, call `LinearMapProbes.matrix(A)` or
+`LinearMapProbes.matrix(A, Val(B))` directly on a `LinearMap`. The extension
+uses the map's dimensions and element type to construct the prototypes.
+The map's multiplication must support tracing and, for batched probes,
+`SVector` entries.

@@ -1,5 +1,6 @@
 [deps]
 LinearMapProbes = "9c468922-ca1f-4e4c-9ae9-9afee918e2fc"
+LinearMaps = "7a12625a-238d-50fd-b39a-03d52299707e"
 SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
