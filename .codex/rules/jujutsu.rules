@@ -1,0 +1,10 @@
+prefix_rule(
+    pattern = [
+        "jj",
+        "--repository",
+        "/Users/jonatan/dev/julia/Diffinitive/LinearMapProbes",
+        ["status", "diff", "log", "show", "describe", "new", "edit", "commit", "squash", "rebase"],
+    ],
+    decision = "allow",
+    justification = "Allow routine local Jujutsu work in LinearMapProbes.",
+)
