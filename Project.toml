@@ -1,7 +1,7 @@
 name = "LinearMapProbes"
 uuid = "9c468922-ca1f-4e4c-9ae9-9afee918e2fc"
 authors = ["Jonatan Werpers <jonatan@werpers.com> and contributors"]
-version = "0.1.1"
+version = "0.1.2"
 
 [workspace]
 projects = ["test", "benchmark"]
