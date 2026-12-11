@@ -64,6 +64,16 @@ using Test
             @test recovered == expected
             @test LinearMapProbes.matrix(A, Val(2)) == expected
         end
+
+        rational_map(x) = [1//2 * x[1] - 2//3 * x[2] + 3//4 * x[3],
+                           4//5 * x[2] + 5//6 * x[4]]
+        A = LinearMap{Rational{Int}}(rational_map, 2, 4; ismutating=false)
+        expected = sparse(Rational{Int}[1//2 -2//3 3//4 0; 0 4//5 0 5//6])
+        for batch in (Val(1), Val(2))
+            recovered = LinearMapProbes.matrix(A, batch)
+            @test recovered isa SparseMatrixCSC{Rational{Int}}
+            @test recovered == expected
+        end
     end
 
     @testset "Coloring reuse" begin
