@@ -46,7 +46,7 @@ function benchmark_probes(n; half_bandwidths=(0, 1, 4, 16, 32),
             batch = Val(batch_size)
             @assert colored_probes(f, x, result, batch) == reference
             cached = median(@benchmark colored_probes($f, $x, $result, $batch) evals=1 seconds=1)
-            full = median(@benchmark colored_probe_matrix($f, $x, $batch) evals=1 seconds=1)
+            full = median(@benchmark LinearMapProbes.matrix($f, $x, $batch) evals=1 seconds=1)
             println("batch=", batch_size, " calls=", cld(colors, batch_size),
                 " cached=", cached.time, " ns / ", cached.memory, " bytes / ", cached.allocs, " allocs",
                 " full=", full.time, " ns / ", full.memory, " bytes / ", full.allocs, " allocs")

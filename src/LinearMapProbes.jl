@@ -7,7 +7,7 @@ using StaticArrays: SVector
 
 export probe_coloring
 export colored_probes
-export colored_probe_matrix
+public matrix
 
 """
     probe_coloring(f, x)
@@ -70,12 +70,12 @@ function colored_probes(f, x, result, ::Val{B}) where {B}
 end
 
 """
-    colored_probe_matrix(f, x, batch=Val(1))
+    matrix(f, x, batch=Val(1))
 
 Trace, color, and probe `f` to recover its sparse matrix. See
 [`colored_probes`](@ref) for batching requirements.
 """
-function colored_probe_matrix(f, x, batch=Val(1))
+function matrix(f, x, batch=Val(1))
     return colored_probes(f, x, probe_coloring(f, x), batch)
 end
 

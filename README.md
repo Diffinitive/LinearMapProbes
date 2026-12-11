@@ -34,8 +34,8 @@ using LinearMapProbes
 f(x) = [2x[1] - x[2], x[2] + 3x[3]]
 x = zeros(3)
 
-A = colored_probe_matrix(f, x)          # Scalar probes
-B = colored_probe_matrix(f, x, Val(2))  # Two colors per call
+A = LinearMapProbes.matrix(f, x)          # Scalar probes
+B = LinearMapProbes.matrix(f, x, Val(2))  # Two colors per call
 
 pattern_coloring = probe_coloring(f, x)
 C = colored_probes(f, x, pattern_coloring, Val(2))

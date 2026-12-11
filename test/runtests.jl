@@ -3,19 +3,22 @@ using SparseArrays: SparseMatrixCSC, sparse
 using Test
 
 @testset "LinearMapProbes" begin
+    @test Base.ispublic(LinearMapProbes, :matrix)
+    @test !Base.isexported(LinearMapProbes, :matrix)
+
     @testset "Rectangular map" begin
         f(x) = [2x[1] - x[2] + 4x[3], 3x[2] + x[4], zero(x[1])]
         x = zeros(Float32, 5)
         expected = sparse(Float32[2 -1 4 0 0; 0 3 0 1 0; 0 0 0 0 0])
         result = probe_coloring(f, x)
 
-        matrix = colored_probe_matrix(f, x)
+        matrix = LinearMapProbes.matrix(f, x)
         @test matrix isa SparseMatrixCSC{Float32}
         @test matrix == expected
         @test colored_probes(f, x, result) == expected
         for batch in (Val(1), Val(2), Val(3), Val(8))
             @test colored_probes(f, x, result, batch) == expected
-            @test colored_probe_matrix(f, x, batch) == expected
+            @test LinearMapProbes.matrix(f, x, batch) == expected
         end
         calls = Ref(0)
         function counted_map(x)
@@ -38,7 +41,7 @@ using Test
     @testset "Zero map" begin
         f(x) = [zero(x[1]), zero(x[2])]
         x = zeros(3)
-        @test colored_probe_matrix(f, x) == sparse(zeros(2, 3))
-        @test colored_probe_matrix(f, x, Val(4)) == sparse(zeros(2, 3))
+        @test LinearMapProbes.matrix(f, x) == sparse(zeros(2, 3))
+        @test LinearMapProbes.matrix(f, x, Val(4)) == sparse(zeros(2, 3))
     end
 end
