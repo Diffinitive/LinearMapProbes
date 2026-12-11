@@ -48,3 +48,7 @@ discovering sparsity. With `Val(B)` for `B > 1`, it must also accept vectors
 whose entries are `StaticArrays.SVector{B}` and apply the same map to each lane.
 You can reuse a coloring across calls as long as it covers every nonzero
 of the map being probed and the dimensions match.
+
+For an in-place map `f!(y, x)` that writes every output entry, call
+`LinearMapProbes.matrix(f!, y, x)` with output and input prototypes. For
+batched probes, pass `Val(B)` as the fourth argument.

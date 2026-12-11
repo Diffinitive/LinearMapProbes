@@ -17,6 +17,10 @@ vector `x` supplies the input shape and scalar type.
 """
 function probe_coloring(f, x)
     pattern = jacobian_sparsity(f, x, TracerSparsityDetector())
+    return color_pattern(pattern)
+end
+
+function color_pattern(pattern)
     return coloring(pattern, ColoringProblem{:nonsymmetric,:column}(),
                     GreedyColoringAlgorithm())
 end
@@ -44,9 +48,7 @@ function colored_probes(f, x, result, ::Val{1}=Val(1))
 end
 
 function colored_probes(f, x, result, ::Val{B}) where {B}
-    if !(B isa Int && B > 0)
-        throw(ArgumentError("batch size must be a positive Int"))
-    end
+    check_batch_size(B)
 
     colors = column_colors(result)
     seed = similar(x, SVector{B,eltype(x)})
@@ -75,8 +77,37 @@ end
 Trace, color, and probe `f` to recover its sparse matrix. See
 [`colored_probes`](@ref) for batching requirements.
 """
-function matrix(f, x, batch=Val(1))
+function matrix(f, x, batch::Val=Val(1))
     return colored_probes(f, x, probe_coloring(f, x), batch)
+end
+
+"""
+    matrix(f!, y, x, batch=Val(1))
+
+Recover the sparse matrix of an in-place linear map `f!(y, x)`. The vectors
+`y` and `x` supply the output and input shapes and scalar types. The map must
+write every output entry, and its return value is ignored. For batches larger
+than one, the input and output buffers contain `SVector` entries.
+"""
+function matrix(f!, y, x, batch::Val{B}=Val(1)) where {B}
+    check_batch_size(B)
+    pattern = jacobian_sparsity(f!, y, x, TracerSparsityDetector())
+    result = color_pattern(pattern)
+    output = probe_buffer(y, batch)
+    function evaluate(seed)
+        f!(output, seed)
+        return output
+    end
+    return colored_probes(evaluate, x, result, batch)
+end
+
+probe_buffer(y, ::Val{1}) = similar(y)
+probe_buffer(y, ::Val{B}) where {B} = similar(y, SVector{B,eltype(y)})
+
+function check_batch_size(size)
+    if !(size isa Int && size > 0)
+        throw(ArgumentError("batch size must be a positive Int"))
+    end
 end
 
 end

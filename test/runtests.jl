@@ -30,6 +30,24 @@ using Test
         @test_throws ArgumentError colored_probes(f, x, result, Val(0))
     end
 
+    @testset "In-place rectangular map" begin
+        function f!(y, x)
+            y[1] = 2x[1] - x[2] + 4x[3]
+            y[2] = 3x[2] + x[4]
+            return nothing
+        end
+        x = zeros(Float32, 4)
+        y = fill(-1.0f0, 2)
+        expected = sparse(Float32[2 -1 4 0; 0 3 0 1])
+
+        matrix = LinearMapProbes.matrix(f!, y, x)
+        @test matrix isa SparseMatrixCSC{Float32}
+        @test matrix == expected
+        @test LinearMapProbes.matrix(f!, y, x, Val(2)) == expected
+        @test y == fill(-1.0f0, 2)
+        @test_throws ArgumentError LinearMapProbes.matrix(f!, y, x, Val(0))
+    end
+
     @testset "Coloring reuse" begin
         f(x) = [x[1] + x[2], x[2] - x[3]]
         g(x) = [2x[1] + 3x[2], 4x[2] + 5x[3]]
